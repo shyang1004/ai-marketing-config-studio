@@ -44,15 +44,3 @@ VITE_AI_MODEL=gpt-4o-mini
 | 表单引擎 | Formily 2.x |
 | AI | OpenAI 兼容 Chat Completions API |
 
-## 文档
-
-详细技术文档见 [docs/PROJECT_GUIDE.md](./docs/PROJECT_GUIDE.md)，包含：
-
-- Electron 零基础入门
-- 项目架构与核心模块
-- 面试可讲的技术亮点
-- 后续扩展建议
-
-## 简历描述参考
-
-> 独立开发 AI 营销活动配置助手桌面 Demo，基于 Electron + Formily 实现自然语言到 JSON Schema 的自动生成与实时预览，集成 OpenAI 兼容 API 生成营销文案，覆盖优惠券/抽奖/报名等典型增长场景。
