@@ -15,6 +15,7 @@ export interface AIGenerateResult {
   copy: MarketingCopy
   activityType: ActivityType
   summary: string
+  mode?: 'live' | 'mock'
 }
 
 /** 预设 Prompt 模板 */

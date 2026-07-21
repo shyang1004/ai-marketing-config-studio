@@ -1,5 +1,6 @@
 import { app, BrowserWindow, shell } from 'electron'
 import { join } from 'path'
+import { registerAIHandlers } from './aiHandler'
 
 /**
  * 创建主窗口
@@ -39,6 +40,7 @@ function createWindow(): void {
 }
 
 app.whenReady().then(() => {
+  registerAIHandlers()
   createWindow()
 
   app.on('activate', () => {

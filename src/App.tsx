@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Layout, message } from 'antd'
 import { PromptPanel } from '@renderer/components/PromptPanel'
 import { MarketingCopyPanel } from '@renderer/components/MarketingCopyPanel'
@@ -15,6 +15,13 @@ export default function App(): JSX.Element {
   const [prompt, setPrompt] = useState('')
   const [loading, setLoading] = useState(false)
   const [result, setResult] = useState<AIGenerateResult | null>(null)
+  const [aiConfigured, setAiConfigured] = useState(false)
+
+  useEffect(() => {
+    void isAIConfigured()
+      .then(setAiConfigured)
+      .catch((err) => console.warn(err))
+  }, [])
 
   const handleGenerate = async (useMock = false): Promise<void> => {
     if (!prompt.trim()) return
@@ -23,7 +30,8 @@ export default function App(): JSX.Element {
     try {
       const data = await generateFromPrompt(prompt, useMock)
       setResult(data)
-      message.success(useMock ? 'Mock 演示生成成功' : 'AI 配置生成成功')
+      const usedMock = useMock || data.mode === 'mock'
+      message.success(usedMock ? 'Mock 演示生成成功' : 'AI 配置生成成功')
     } catch (err) {
       message.error(err instanceof Error ? err.message : '生成失败')
     } finally {
@@ -43,10 +51,10 @@ export default function App(): JSX.Element {
           <PromptPanel
             value={prompt}
             loading={loading}
-            aiConfigured={isAIConfigured()}
+            aiConfigured={aiConfigured}
             onChange={setPrompt}
-            onGenerate={() => handleGenerate(false)}
-            onUseMock={() => handleGenerate(true)}
+            onGenerate={() => void handleGenerate(false)}
+            onUseMock={() => void handleGenerate(true)}
           />
 
           <MarketingCopyPanel

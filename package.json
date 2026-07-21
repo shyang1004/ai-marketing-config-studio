@@ -34,6 +34,7 @@
     "@formily/react": "^2.3.7",
     "@formily/reactive": "^2.3.7",
     "antd": "^5.22.5",
+    "dotenv": "^16.6.1",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   }
